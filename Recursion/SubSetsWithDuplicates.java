@@ -26,6 +26,7 @@ public class SubSetsWithDuplicates {
         List<List<Integer>> ans = new ArrayList<>();
         List<Integer> subset = new ArrayList<>();
         int index = 0;
+        Arrays.sort(nums); // Sort the array to handle duplicates
 
         solve(nums, index, subset, ans);
 
