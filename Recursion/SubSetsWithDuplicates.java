@@ -23,36 +23,39 @@ import java.util.List;
 public class SubSetsWithDuplicates {
     public List<List<Integer>> subsetsWithDup(int[] nums) {
 
-        HashSet<List<Integer>> set = new HashSet<>();
+        List<List<Integer>> ans = new ArrayList<>();
         List<Integer> subset = new ArrayList<>();
         int index = 0;
-        Arrays.sort(nums);
 
-        solve(nums, index, subset, set);
+        solve(nums, index, subset, ans);
 
-        List<List<Integer>> ans = new ArrayList<>(set);
 
         return ans;
     }
 
-    public static void solve(int[] nums, int index, List<Integer> subset, HashSet<List<Integer>> set) {
+    public static void solve(int[] nums, int index, List<Integer> subset, List<List<Integer>> ans) {
         if(index >= nums.length) {
-            set.add(new ArrayList<>(subset));
+            ans.add(new ArrayList<>(subset));
             return;
         }
 
         //include
         int current = nums[index];
         subset.add(current);
-        solve(nums, index + 1, subset, set);
+        solve(nums, index + 1, subset, ans);
 
         //exclude - backtracting
         subset.remove(subset.size() - 1);
-        solve(nums, index + 1, subset, set);
+
+        while(index + 1 < nums.length && nums[index] == nums[index + 1]) {
+            index++;
+        }
+
+        solve(nums, index + 1, subset, ans);
     }
 
     public static void main(String[] args) {
-        int[] nums = {1, 2, 4, 4, 4, 5, 6};
+        int[] nums = {1, 2, 2};
 
         SubSetsWithDuplicates obj = new SubSetsWithDuplicates();
         List<List<Integer>> result = obj.subsetsWithDup(nums);
