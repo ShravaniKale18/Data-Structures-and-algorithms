@@ -1,6 +1,7 @@
 package Recursion;
 
 import java.util.ArrayList;
+import java.util.Collections;
 /** 
  * Approach: Recursion + Backtracking
  * Time Complexity: O(n!)
@@ -12,6 +13,8 @@ public class PermutationInString {
         ArrayList<String> ans = new ArrayList<>();
 
         solve(str, "", ans);
+
+        Collections.sort(ans);
 
         return ans;
 
