@@ -30,6 +30,7 @@ public class PermutationArray {
     public static List<List<Integer>> permute(int[] nums) {
         
         List<List<Integer>> ans = new ArrayList<>();
+        
         List<Integer> output = new ArrayList<>();
         boolean[] visited = new boolean[nums.length];
 
