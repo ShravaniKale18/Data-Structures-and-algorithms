@@ -14,7 +14,6 @@ public class AddDigits {
             
         //     num =  sum;
         // }
-
         // return num;
 
         if(num == 0) {
