@@ -1,5 +1,13 @@
 package Recursion;
 
+/**
+ * Approach: Recursion + Divide and Conquer (Merge Sort)
+ *
+ * Time Complexity: O(n log n)
+ * Auxiliary Space: O(n)
+ * Recursion Stack: O(log n)
+ */
+
 public class CountInversions {
 
     public static long inversionCount(int arr[]) {
