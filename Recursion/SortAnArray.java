@@ -2,6 +2,13 @@ package Recursion;
 
 import java.util.Arrays;
 
+/** 
+ * Approach: Recursion + divide & conquer
+ * 
+ * Time complexity: O(n log n)
+ * Space Complexity: O(n)
+ */
+
 public class SortAnArray {
     public static int[] sortArray(int[] nums) {
 
