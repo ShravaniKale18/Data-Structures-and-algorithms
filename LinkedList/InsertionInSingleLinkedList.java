@@ -12,7 +12,7 @@ class Node{
     }
 }
 
-public class InsertionInLinkedList {
+public class InsertionInSingleLinkedList {
 
     public static Node insertAtHead(Node head, int data) {
 
