@@ -40,6 +40,10 @@ public class SearchInSingleLL {
 
     public static Node createLL(int[] nums) {
 
+        if (nums.length == 0) {
+            return null;
+        }
+
         Node head = new Node(nums[0]);
         Node temp = head;
 
