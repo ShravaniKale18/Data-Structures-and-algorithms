@@ -46,6 +46,14 @@ public class DeletionInSingleLinkedList {
         Node temp = head;
         int cnt = 1;
 
+        if (pos == 1) {
+            return deleteAtHead(head);
+        }
+
+        if (pos < 0) {
+            return null;
+        }   
+
         while(cnt < pos - 1 && temp != null) {
             cnt++;
             temp = temp.next;
