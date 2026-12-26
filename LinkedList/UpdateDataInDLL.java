@@ -1,5 +1,17 @@
 package LinkedList;
 
+class Node{
+    int data;
+    Node next;
+    Node prev;
+
+    Node(int data) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
+}
+
 public class UpdateDataInDLL {
 
     static Node updateData(Node head, int data, int pos) {
@@ -64,7 +76,7 @@ public class UpdateDataInDLL {
         printLL(head);
 
         System.out.println();
-        
+
         head = updateData(head, 20, 2);
         printLL(head);
     }
