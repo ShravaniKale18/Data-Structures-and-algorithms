@@ -1,5 +1,17 @@
 package LinkedList;
 
+class Node{
+    int data;
+    Node prev;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+        this.prev = null;
+    }
+}
+
 public class ReverseDLL {
 
     static Node reverseDLL(Node head) {
