@@ -41,19 +41,6 @@ public class SearchInDoublyLL {
         return curr;
     }
 
-    static void printLL(Node head) {
-        if (head == null) {
-            return;
-        }
-
-        while(head != null)  {
-            System.out.print(head.data+"<->");
-            head = head.next;
-        }
-
-        System.out.print("null");
-    }
-    
     public static void main(String[] args) {
         int[] nums = {1, 2, 4, 5, 6};
         Node head = createLL(nums);
