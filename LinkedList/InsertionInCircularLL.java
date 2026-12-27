@@ -54,6 +54,38 @@ public class InsertionInCircularLL {
         return head;
     }
 
+    static Node insertAtPos(Node head, int data, int pos) {
+
+        Node newNode = new Node(data);
+
+        if(pos < 0) {
+            return null;
+        }
+
+        if (pos == 1) {
+            return insertAtHead(head, data);
+        }
+
+        if(head == null) {
+            newNode.next = newNode;
+            return newNode;
+        }
+
+        Node temp = head;
+        int cnt = 1;
+
+        while(cnt < pos - 1 && temp != null) {
+            cnt++;
+            temp = temp.next;
+        }
+
+        Node front = temp.next;
+        temp.next = newNode;
+        newNode.next = front;
+
+        return head;
+    }
+
     static Node createLL(int[] nums) {
         if (nums.length == 0) {
             return null;
@@ -92,6 +124,9 @@ public class InsertionInCircularLL {
 
         Node head = createLL(nums);
         head = insertAtHead(head, 5);
+        head = insertAtTail(head, 60);
+        head = insertAtPos(head, 15, 2);
+
         printLL(head);
     }
 }
