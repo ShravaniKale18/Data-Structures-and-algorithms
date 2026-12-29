@@ -70,5 +70,5 @@ public class MergeNodesInBetweenZero {
 
         Node ans =  mergeNode(head);
         printLL(ans);
-    }
+    } 
 }
