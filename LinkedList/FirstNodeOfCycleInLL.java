@@ -16,8 +16,58 @@ class Node {
 
 public class FirstNodeOfCycleInLL {
 
-    // Find the first node of cycle using HashMap
+    //finding using optimal approach
+
+    /** 
+     * Approach: Floyd's Cycle Detection Algorithm (Tortoise and Hare)
+     * 
+     * Time Complexity: O(N)
+     * Space Complexity: O(1)
+     */
+
     public static Node cycleStart(Node head) {
+
+        if (head == null) {
+            return null;
+        }
+
+        Node slow = head;
+        Node fast = head;
+
+        while (fast != null && fast.next != null) {
+
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) {
+                break;
+            }
+        }
+
+        if (fast == null || fast.next == null) {
+            return null;
+        }
+
+        slow = head;
+
+        while(slow != fast) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+        return slow;
+    }
+
+    // Find the first node of cycle using HashMap
+
+    /** 
+     * Approach: Hashing
+     * 
+     * Time Complexity: O(N)
+     * Space Complexity: O(N)
+     */
+    
+    public static Node cycleStart1(Node head) {
 
         if (head == null) {
             return null;
